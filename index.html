@@ -43,6 +43,52 @@ form button{background:var(--gold);color:#fff;border:0;cursor:pointer;margin-top
 .fall{position:fixed;top:-12px;width:10px;height:12px;z-index:4;pointer-events:none;background:#8e1b2c;opacity:.7;border-radius:80% 10% 60% 50%;animation:fall 7s linear forwards}
 @keyframes fall{to{transform:translate(40px,105vh) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.fall{display:none}}
+section::before{content:"";display:block;width:1px;height:56px;margin:0 auto 24px;background:var(--gold);transform-origin:top}
+.js section>*{opacity:0;translate:0 22px;transition:opacity .9s,translate .9s}
+.js section::before{scale:1 0;transition:scale .9s}
+.js section.in::before{scale:1 1}
+.js section.in>*{opacity:1;translate:0}
+.js section.in>*:nth-child(2){transition-delay:.15s}
+.js section.in>*:nth-child(3){transition-delay:.3s}
+.js section.in>*:nth-child(4){transition-delay:.45s}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.arch{position:relative;padding-inline:52px}
+.side{position:absolute;top:50%;translate:0 -50%;width:56px;pointer-events:none}
+.side.l{left:0}.side.r{right:0;scale:-1 1}
+section{position:relative}
+body{overflow-x:hidden}
+.bud{position:absolute;top:22px;width:34px;height:34px;pointer-events:none;opacity:0;transition:translate 1.2s cubic-bezier(.2,.8,.2,1),opacity 1s}
+.bud.l{left:calc(50% - 17px);translate:-130px 0}
+.bud.r{left:calc(50% - 17px);translate:130px 0}
+.js section.in>.bud.l{translate:-88px 0;opacity:1}
+.js section.in>.bud.r{translate:88px 0;opacity:1}
+section>h2{margin-top:0;padding-top:0}
+section{padding-top:0}
+@media (prefers-reduced-motion:reduce){.bud.l{translate:-88px 0;opacity:1}.bud.r{translate:88px 0;opacity:1}}
+h2{position:relative;display:block;padding-top:6px}
+.date{display:block;margin:36px 0 0}
+.date b{display:block;font:400 2rem/1.6 'Aref Ruqaa',serif;color:var(--gold);letter-spacing:1px}
+.date span{display:block;font-size:.95rem}
+.choices span{border-radius:40px;background:transparent;padding:11px}
+h1{font:700 3.3rem/1.5 Tajawal,sans-serif;color:#7a5c1e;letter-spacing:0}
+h1 span{font-weight:400;color:#b59a5a}
+.en{font:400 1.2rem Tajawal,sans-serif;letter-spacing:.25em;color:#8a6d2f}
+
+.choices{gap:10px;margin:14px 0}
+.choices span{border:1px solid var(--line);border-radius:40px;background:#fff;padding:12px 6px;transition:background .3s,color .3s,border-color .3s;box-shadow:0 1px 0 #f0e6cb}
+.choices label:hover span{border-color:var(--gold)}
+.choices :checked+span{background:#7a5c1e;border-color:#7a5c1e;color:#fff;box-shadow:none}
+input:not([type=radio]),textarea{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0}
+input:not([type=radio]):focus,textarea:focus{outline:0;border-color:var(--gold)}
+form button{border-radius:40px;background:#7a5c1e}
+h1{font:700 4rem/1.35 'Aref Ruqaa',serif;color:#8c6d27;margin:24px 0 0}
+h1 span{font:400 1.6rem/1.4 'Aref Ruqaa',serif;color:#b59a5a}
+.en{white-space:nowrap;font:1.6rem/1.6 'Pinyon Script',cursive;letter-spacing:0;color:#9a7b35}
+.date{display:grid;grid-template-columns:1fr 1.3fr 1fr;align-items:center;margin:34px 0 0;padding:14px 0;border-block:1px solid var(--line)}
+.date small{display:block;font-size:.75rem;color:#a8936a}
+.date b{display:block;font:400 1rem/1.7 Tajawal,sans-serif}
+.date .mid{border-inline:1px solid var(--line)}
+.date strong{display:block;font:700 3.4rem/1.15 'Aref Ruqaa',serif;color:#8c6d27}
 </style>
 </head>
 <body>
@@ -53,34 +99,33 @@ form button{background:var(--gold);color:#fff;border:0;cursor:pointer;margin-top
 </div>
 <main>
 <p id="guest" hidden></p>
-<div class="arch">
+<div class="arch"><svg class="side l" viewBox="0 0 64 340" aria-hidden="true"><path d="M0 0C38 60 6 120 24 185S18 290 0 340" fill="none" stroke="#6f7f55" stroke-width="2"/><path transform="translate(16 52) rotate(-25)" d="M0 0C8-11 22-11 30 0C22 9 8 9 0 0Z" fill="#6f7f55"/><path transform="translate(20 92) rotate(45)" d="M0 0C8-11 22-11 30 0C22 9 8 9 0 0Z" fill="#6f7f55"/><path transform="translate(24 180) rotate(-40)" d="M0 0C8-11 22-11 30 0C22 9 8 9 0 0Z" fill="#6f7f55"/><path transform="translate(16 232) rotate(35)" d="M0 0C8-11 22-11 30 0C22 9 8 9 0 0Z" fill="#6f7f55"/><path transform="translate(12 288) rotate(-15)" d="M0 0C8-11 22-11 30 0C22 9 8 9 0 0Z" fill="#6f7f55"/><g transform="translate(14 30) scale(1.25)"><path d="M-12-12C-15 5-8 14 0 14C8 14 15 5 12-12L6-4L0-17L-6-4Z" fill="#a51d30"/><path d="M0-17C-9-7-9 7 0 14C9 7 9-7 0-17Z" fill="#c43248"/></g><g transform="translate(21 140) scale(0.95)"><path d="M-12-12C-15 5-8 14 0 14C8 14 15 5 12-12L6-4L0-17L-6-4Z" fill="#a51d30"/><path d="M0-17C-9-7-9 7 0 14C9 7 9-7 0-17Z" fill="#c43248"/></g><g transform="translate(11 262) scale(0.75)"><path d="M-12-12C-15 5-8 14 0 14C8 14 15 5 12-12L6-4L0-17L-6-4Z" fill="#a51d30"/><path d="M0-17C-9-7-9 7 0 14C9 7 9-7 0-17Z" fill="#c43248"/></g></svg><svg class="side r" viewBox="0 0 64 340" aria-hidden="true"><path d="M0 0C38 60 6 120 24 185S18 290 0 340" fill="none" stroke="#6f7f55" stroke-width="2"/><path transform="translate(16 52) rotate(-25)" d="M0 0C8-11 22-11 30 0C22 9 8 9 0 0Z" fill="#6f7f55"/><path transform="translate(20 92) rotate(45)" d="M0 0C8-11 22-11 30 0C22 9 8 9 0 0Z" fill="#6f7f55"/><path transform="translate(24 180) rotate(-40)" d="M0 0C8-11 22-11 30 0C22 9 8 9 0 0Z" fill="#6f7f55"/><path transform="translate(16 232) rotate(35)" d="M0 0C8-11 22-11 30 0C22 9 8 9 0 0Z" fill="#6f7f55"/><path transform="translate(12 288) rotate(-15)" d="M0 0C8-11 22-11 30 0C22 9 8 9 0 0Z" fill="#6f7f55"/><g transform="translate(14 30) scale(1.25)"><path d="M-12-12C-15 5-8 14 0 14C8 14 15 5 12-12L6-4L0-17L-6-4Z" fill="#a51d30"/><path d="M0-17C-9-7-9 7 0 14C9 7 9-7 0-17Z" fill="#c43248"/></g><g transform="translate(21 140) scale(0.95)"><path d="M-12-12C-15 5-8 14 0 14C8 14 15 5 12-12L6-4L0-17L-6-4Z" fill="#a51d30"/><path d="M0-17C-9-7-9 7 0 14C9 7 9-7 0-17Z" fill="#c43248"/></g><g transform="translate(11 262) scale(0.75)"><path d="M-12-12C-15 5-8 14 0 14C8 14 15 5 12-12L6-4L0-17L-6-4Z" fill="#a51d30"/><path d="M0-17C-9-7-9 7 0 14C9 7 9-7 0-17Z" fill="#c43248"/></g></svg>
   
   <p>يسعدنا دعوتكم لحفل خطوبة</p>
   <h1>أحمد <span>و</span> نورين</h1>
   <p class="en">Ahmed &amp; Noureen</p>
-  <div class="date"><i>الجمعة</i><b>٨</b><i>يناير</i></div>
-  <p>٢٠٢٧ · من الساعة ٦ مساءً</p>
+  <div class="date"><div><small>اليوم</small><b>الجمعة</b></div><div class="mid"><strong>٨</strong><b>يناير ٢٠٢٧</b></div><div><small>الساعة</small><b>٦ مساءً</b></div></div>
 </div>
 <section>
-  <h2>فاضل على فرحتنا</h2>
+  <h2>العد التنازلي</h2>
   <div id="count"></div>
 </section>
 <section>
   <h2>المكان</h2>
   <p><b>قاعة سوليتير (Solitaire)</b><br>بجوار نادي ضباط القوات المسلحة<br>كورنيش النيل، المعادي</p>
-  <a href="https://www.google.com/maps?q=29.9721460,31.2356300" target="_blank" rel="noopener">افتح الموقع على الخريطة</a>
+  <a href="https://www.google.com/maps?q=29.9721460,31.2356300" target="_blank" rel="noopener">عرض الموقع</a>
 </section>
 <section>
-  <h2>تأكيد الحضور والتهاني</h2>
+  <h2>تأكيد الحضور</h2>
   <form id="f">
     <input name="name" placeholder="اسمك" required maxlength="60">
-    <fieldset class="choices"><legend>هتشرفنا؟</legend>
+    <fieldset class="choices"><legend>الحضور</legend>
       <label><input type="radio" name="status" value="هحضر" required><span>هحضر</span></label>
       <label><input type="radio" name="status" value="هحاول"><span>هحاول</span></label>
       <label><input type="radio" name="status" value="معتذر"><span>معتذر</span></label>
     </fieldset>
-    <textarea name="message" rows="4" maxlength="500" placeholder="اكتب تهنئتك للعروسين"></textarea>
-    <button>ابعت على واتساب</button>
+    <textarea name="message" rows="4" maxlength="500" placeholder="تهنئتك للعروسين"></textarea>
+    <button>إرسال</button>
   </form>
   <p id="msg" role="status"></p>
 </section>
@@ -99,8 +144,8 @@ f.onsubmit = e => {
   e.preventDefault();
   const d = new FormData(f);
   const text = `الاسم: ${d.get("name")}\nالحضور: ${d.get("status")}\n${d.get("message")}`;
-  msg.textContent = "دوس إرسال في الواتساب عشان ردك يوصلنا";
-  location.href = "https://wa.me/201101104488?text=" + encodeURIComponent(text);
+  msg.textContent = "اضغط إرسال في واتساب لإتمام الرد";
+  location.href = "https://wa.me/201121104488?text=" + encodeURIComponent(text);
 };
 
 seal.onclick=()=>{env.classList.add("open");document.body.classList.add("go")};
@@ -122,6 +167,14 @@ if(to){
   guest.textContent = "دعوة خاصة لـ " + to.slice(0,40); guest.hidden = false;
   f.elements.name.value = to.slice(0,60);
 }
+
+if("IntersectionObserver" in window){
+  document.documentElement.classList.add("js");
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.2});
+  document.querySelectorAll("section").forEach(x=>io.observe(x));
+}
+
+document.querySelectorAll("section").forEach(x=>x.insertAdjacentHTML("beforeend",`<svg class="bud l" viewBox="-20 -20 40 40" aria-hidden="true"><path d="M-12-12C-15 5-8 14 0 14C8 14 15 5 12-12L6-4L0-17L-6-4Z" fill="#a51d30"/><path d="M0-17C-9-7-9 7 0 14C9 7 9-7 0-17Z" fill="#c43248"/><path d="M0 14V20" stroke="#6f7f55" stroke-width="2.5"/></svg><svg class="bud r" viewBox="-20 -20 40 40" aria-hidden="true"><path d="M-12-12C-15 5-8 14 0 14C8 14 15 5 12-12L6-4L0-17L-6-4Z" fill="#a51d30"/><path d="M0-17C-9-7-9 7 0 14C9 7 9-7 0-17Z" fill="#c43248"/><path d="M0 14V20" stroke="#6f7f55" stroke-width="2.5"/></svg>`));
 </script>
 </body>
 </html>
